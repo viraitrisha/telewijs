@@ -1,0 +1,19 @@
+pakket,data_mb,minuten,prijs_srd
+Mini,500,60,35
+Basis,1500,100,60
+Basis Plus,2500,150,85
+Midden,3000,120,90
+Midden Plus,5000,200,125
+Groot,8000,300,170
+Maxi,15000,500,260
+Premium,30000,1000,420
+Premium Plus,50000,1500,600
+Data Start,5000,30,80
+Data+,10000,60,120
+Data Max,25000,100,220
+Data Unlimited,60000,200,450
+Bel Start,300,300,55
+Bel,500,500,75
+Bel Plus,1000,1000,120
+Bel Max,2000,2500,200
+Studentenpakket,3500,100,65
