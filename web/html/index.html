@@ -5,37 +5,34 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Home - Telesur</title>
         <link rel="icon" href="/web/img/telesur_icon.png" type="image/png">
-        
-        <!-- Google Fonts -->
+
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-
-        <!-- Font Awesome -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-        <link rel="stylesheet" href="/web/main.css">
+
+        <link rel="stylesheet" href="/web/css/main.css">
+        <link rel="stylesheet" href="/web/css/user.css">
     </head>
 
     <body>
         <header>
-            <!-- TOP BAR -->
             <div class="top-bar">
                 <div class="top-left">
                     <p class="nav-link active">Privé</p>
                     <p class="nav-link">Zakelijk</p>
                 </div>
                 <div class="top-right">
-                    <p class="nav-link btn-yellow"><i class="fa-solid fa-headset"></i> Klantenservice</a>
+                    <p class="nav-link btn-yellow"><i class="fa-solid fa-headset"></i> Klantenservice</p>
                     <p class="nav-link btn-yellow"><i class="fa-solid fa-user"></i> My Telesur</p>
                 </div>
             </div>
 
-            <!-- BOTTOM BAR -->
             <div class="bottom-bar">
                 <div class="logo-container">
                     <img src="/web/img/telesur_logo.png" alt="Telesur Logo" class="logo">
                 </div>
-                
+
                 <nav class="main-nav">
                     <p class="nav-link">Huis</p>
                     <p class="nav-link">Mobiel</p>
@@ -51,12 +48,69 @@
             </div>
         </header>
 
-        <!-- AI BUTTON -->
-        <button class="ai-chat-btn" id="ai-chat-trigger">
-            <img src="/web/img/telesur_icon.png" alt="AI Chat">
+        <!-- AI BUTTON + TEASER -->
+        <button class="ai-chat-btn" id="ai-chat-trigger" aria-label="Open TeleWijs AI-chat">
+            <img src="/web/img/telesur_icon.png" alt="">
+            <span class="ai-badge">AI</span>
         </button>
 
-        <!-- HERO SECTION -->
+        <div class="ai-teaser" id="ai-teaser" role="button" tabindex="0" aria-label="Chat met TeleWijs">
+            <button class="teaser-close" id="teaser-close" aria-label="Sluiten">&times;</button>
+            <div class="teaser-avatar">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="teaser-text">
+                <strong>TeleWijs <span class="teaser-tag">AI</span></strong>
+                <p id="teaser-message">Hallo! Ik ben TeleWijs, de AI-pakketadviseur van Telesur.</p>
+            </div>
+        </div>
+
+        <!-- CHAT WIDGET -->
+        <div class="chat-widget" id="chat-widget" aria-hidden="true">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h3>TeleWijs</h3>
+                        <span><i class="fa-solid fa-circle online-dot"></i> Pakketadviseur · Online</span>
+                    </div>
+                </div>
+                <button class="chat-close-btn" id="chat-close-btn" aria-label="Chat sluiten">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="msg bot-msg">
+                    <p>Hallo! Ik ben <strong>TeleWijs</strong>, de AI-pakketadviseur van Telesur.</p>
+                    <p>
+                        Vertel mij hoeveel <strong>data (MB)</strong>, <strong>belminuten</strong> en <strong>budget (SRD)</strong>
+                        je per maand wilt, dan zoek ik de 3 best passende pakketten voor je.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chat-quick-form" id="chat-quick-form">
+                <button class="quick-toggle" id="quick-toggle" type="button" aria-expanded="false">
+                    <i class="fa-solid fa-sliders"></i> Snel invullen
+                </button>
+                <div class="quick-fields" id="quick-fields" hidden>
+                    <input type="number" id="q-data" placeholder="Data (MB)" min="0" step="1" inputmode="numeric">
+                    <input type="number" id="q-min" placeholder="Minuten" min="0" step="1" inputmode="numeric">
+                    <input type="number" id="q-budget" placeholder="Budget (SRD)" min="0" step="1" inputmode="numeric">
+                    <button type="button" id="q-send">Adviseer</button>
+                </div>
+            </div>
+
+            <form class="chat-input-area" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Bijv. 3000 MB, 100 minuten, budget 150..." autocomplete="off">
+                <button type="submit" class="chat-send-btn" aria-label="Verstuur">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- HERO -->
         <section class="hero">
             <div class="hero-content">
                 <h1>Telesur Fiber</h1>
@@ -70,40 +124,18 @@
 
         <!-- WAAR BEN JE NAAR OP ZOEK? -->
         <section class="search-app-section">
-            
-            <!-- LEFT -->
             <div class="search-links-container">
                 <h2>Waar ben je naar op zoek?</h2>
-                
                 <div class="links-grid">
-                    <p class="search-item">
-                        <span>Online opwaarderen</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
-                    <p class="search-item">
-                        <span>Rekening Betalen</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
-                    <p class="search-item">
-                        <span>Mobiel internet</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
-                    <p class="search-item">
-                        <span>Controleer & update je<br>klantgegevens</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
-                    <p class="search-item">
-                        <span>Openstaande rekening<br>checken</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
-                    <p class="search-item">
-                        <span>MyTelesur</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
+                    <p class="search-item"><span>Online opwaarderen</span><i class="fa-solid fa-arrow-right"></i></p>
+                    <p class="search-item"><span>Rekening Betalen</span><i class="fa-solid fa-arrow-right"></i></p>
+                    <p class="search-item"><span>Mobiel internet</span><i class="fa-solid fa-arrow-right"></i></p>
+                    <p class="search-item"><span>Controleer &amp; update je<br>klantgegevens</span><i class="fa-solid fa-arrow-right"></i></p>
+                    <p class="search-item"><span>Openstaande rekening<br>checken</span><i class="fa-solid fa-arrow-right"></i></p>
+                    <p class="search-item"><span>MyTelesur</span><i class="fa-solid fa-arrow-right"></i></p>
                 </div>
             </div>
 
-            <!-- RIGHT -->
             <div class="promo-banner">
                 <div class="carousel-arrow left"><i class="fa-solid fa-chevron-left"></i></div>
                 <div class="carousel-arrow right"><i class="fa-solid fa-chevron-right"></i></div>
@@ -115,16 +147,12 @@
         <footer class="site-footer">
             <div class="footer-container">
                 <div class="footer-top">
-
-                    <!-- DOWNLOAD -->
                     <div class="footer-col download-col">
                         <h3>Download MyTelesur</h3>
-                        
                         <div class="app-badges">
                             <p><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></p>
                             <p><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store"></p>
                         </div>
-
                         <div class="social-icons">
                             <p><i class="fa-brands fa-facebook-f"></i></p>
                             <p><i class="fa-brands fa-instagram"></i></p>
@@ -132,18 +160,15 @@
                             <p><i class="fa-brands fa-youtube"></i></p>
                             <p><i class="fa-brands fa-linkedin-in"></i></p>
                         </div>
-
                         <p class="btn-btw">BTW-certificaat</p>
                     </div>
 
-                    <!-- THUIS -->
                     <div class="footer-col links-col">
                         <h4>Thuis</h4>
                         <ul>
                             <li><p>Internet</p></li>
                             <li><p>Vast Bellen</p></li>
                         </ul>
-
                         <h4 class="mt-title">Telesur</h4>
                         <ul>
                             <li><p>Over ons</p></li>
@@ -152,7 +177,6 @@
                         </ul>
                     </div>
 
-                    <!-- MOBIEL -->
                     <div class="footer-col links-col">
                         <h4>Mobiel</h4>
                         <ul>
@@ -163,7 +187,6 @@
                         </ul>
                     </div>
 
-                    <!-- e-SHOP -->
                     <div class="footer-col links-col">
                         <h4>e-Shop</h4>
                         <ul>
@@ -172,27 +195,25 @@
                             <li><p>Rekening betalen</p></li>
                         </ul>
                     </div>
-
                 </div>
 
-                <!-- COPYRIGHT -->
                 <div class="footer-bottom">
                     <div class="copyright">
                         <p>2026 &copy; Telesur | Alle rechten voorbehouden</p>
                     </div>
                     <div class="legal-links">
-                        <p>Algemene Voorwaarden</p> | 
-                        <p>Privacybeleid</p> | 
+                        <p>Algemene Voorwaarden</p> |
+                        <p>Privacybeleid</p> |
                         <p>Disclaimer</p>
                     </div>
                 </div>
-
             </div>
         </footer>
 
-        <!-- SCROLL NAAR BOVEN KNOP -->
-        <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+        <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Scroll naar boven">
             <i class="fa-solid fa-chevron-up"></i>
         </button>
+
+        <script src="/web/js/bot.js"></script>
     </body>
 </html>

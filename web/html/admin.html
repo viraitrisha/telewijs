@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin - TeleWijs</title>
+        <link rel="icon" href="/web/img/telesur_icon.png" type="image/png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+        <link rel="stylesheet" href="/web/css/main.css">
+        <link rel="stylesheet" href="/web/css/admin.css">
+    </head>
+    <body class="admin-body">
+        <header>
+            <div class="top-bar">
+                <div class="top-left">
+                    <p class="nav-link active">
+                        Admin Dashboard
+                    </p>
+                </div>
+                <div class="top-right">
+                    <a href="/web/html/index.html" class="nav-link btn-yellow">
+                        <i class="fa-solid fa-arrow-left"></i> Naar homepage
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-page">
+            <!-- PAGE HEADER -->
+            <div class="admin-header">
+                <div>
+                    <h1><i class="fa-solid fa-robot"></i> TeleWijs — Evaluatie &amp; Logs</h1>
+                    <p>Overzicht van testprofielen (80%-regel), randgevallen, live aanbevelingen en historische patronen.</p>
+                </div>
+                <div class="admin-actions">
+                    <span class="last-updated" id="last-updated"></span>
+                    <button class="btn-ghost" id="export-btn" title="Exporteer data als CSV">
+                        <i class="fa-solid fa-download"></i> Export CSV
+                    </button>
+                    <button class="btn-refresh" id="refresh-btn">
+                        <i class="fa-solid fa-rotate"></i> Verversen
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATUS BANNER -->
+            <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="data-source-note">Laden...</span>
+            </div>
+
+            <!-- KPI GRID -->
+            <section class="kpi-grid" id="kpi-grid"></section>
+
+            <!-- CHARTS ROW 1: donuts + populariteit -->
+            <section class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3><i class="fa-solid fa-bullseye"></i> 80% regel</h3>
+                        <span class="chart-subtitle">Beste pakket in top 3</span>
+                    </div>
+                    <div class="chart-wrapper donut-wrapper">
+                        <canvas id="chart-beste"></canvas>
+                        <div class="donut-center" id="donut-beste-center"></div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3><i class="fa-solid fa-sack-dollar"></i> 100% regel</h3>
+                        <span class="chart-subtitle">Top 3 binnen budget</span>
+                    </div>
+                    <div class="chart-wrapper donut-wrapper">
+                        <canvas id="chart-budget"></canvas>
+                        <div class="donut-center" id="donut-budget-center"></div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3><i class="fa-solid fa-trophy"></i> Populairste pakketten</h3>
+                        <span class="chart-subtitle">Hoe vaak in top 3</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-packages"></canvas>
+                        <div class="chart-empty" id="packages-empty" hidden>
+                            <i class="fa-solid fa-box-open"></i>
+                            <span>Nog geen aanbevelingen</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHARTS ROW 2: activiteit + inzichten -->
+            <section class="charts-row charts-row-2">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Chat activiteit</h3>
+                        <span class="chart-subtitle">Aanvragen per dag (laatste 7)</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-activity"></canvas>
+                        <div class="chart-empty" id="activity-empty" hidden>
+                            <i class="fa-solid fa-comment-slash"></i>
+                            <span>Nog geen live logs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Inzichten</h3>
+                        <span class="chart-subtitle">Automatische observaties</span>
+                    </div>
+                    <ul class="insights-list" id="insights-list"></ul>
+                </div>
+            </section>
+
+            <!-- CHARTS ROW 3: historie -->
+            <section class="charts-row charts-row-3">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> Historie (24 maanden)</h3>
+                        <span class="chart-subtitle">Gemiddeld data- en minutenverbruik per maand</span>
+                    </div>
+                    <div class="chart-wrapper chart-wrapper-tall">
+                        <canvas id="chart-history"></canvas>
+                        <div class="chart-empty" id="history-empty" hidden>
+                            <i class="fa-solid fa-database"></i>
+                            <span>Nog geen historie data beschikbaar</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RULE + PROFILES -->
+            <section class="admin-card">
+                <div class="card-header">
+                    <div>
+                        <h2><i class="fa-solid fa-gavel"></i> Vooraf bepaalde "beste pakket"-regel</h2>
+                        <div class="rule-box" id="rule-box">Laden...</div>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <label for="filter-select">
+                        <i class="fa-solid fa-filter"></i> Filter:
+                    </label>
+                    <select id="filter-select">
+                        <option value="all">Alle profielen</option>
+                        <option value="fail-beste">Alleen beste pakket NIET in top 3</option>
+                        <option value="fail-budget">Alleen top 3 buiten budget</option>
+                        <option value="no-match">Alleen profielen zonder match (geen)</option>
+                    </select>
+                    <span class="filter-count" id="filter-count"></span>
+                </div>
+                <div class="table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Data (MB)</th>
+                                <th>Minuten</th>
+                                <th>Budget (SRD)</th>
+                                <th>Beste pakket</th>
+                                <th>Top 3</th>
+                                <th>Afstand top 1</th>
+                                <th>Beste in top 3?</th>
+                                <th>Alle 3 ≤ budget?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profiles-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- RANDGEVALLEN -->
+            <section class="admin-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-triangle-exclamation"></i> Randgevallen (ongeldige invoer)</h2>
+                    <span class="log-count" id="edge-count"></span>
+                </div>
+                <p class="rule-box" style="margin-bottom:14px;">
+                    <strong>Wat test dit?</strong> De bot moet robuust omgaan met 0 MB / 0 minuten,
+                    negatieve waarden en ontbrekende velden. Hier zie je wat jouw bot teruggeeft.
+                </p>
+                <div class="table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Profiel</th>
+                                <th>Data (MB)</th>
+                                <th>Minuten</th>
+                                <th>Budget (SRD)</th>
+                                <th>Bot-reactie</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="edge-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- LIVE LOGS -->
+            <section class="admin-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-comments"></i> Live chat logs</h2>
+                    <span class="log-count" id="log-count"></span>
+                </div>
+                <div class="table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tijdstip</th>
+                                <th>Data (MB)</th>
+                                <th>Minuten</th>
+                                <th>Budget (SRD)</th>
+                                <th>Top 1</th>
+                                <th>Binnen budget?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <script src="/web/js/admin.js"></script>
+    </body>
+</html>

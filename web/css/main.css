@@ -115,35 +115,6 @@ header {
     color: var(--yellow);
 }
 
-/* ---------------------------- FLOATING AI BUTTON ---------------------------- */
-.ai-chat-btn {
-    position: fixed;
-    bottom: 30px;
-    left: 30px;
-    width: 65px;
-    height: 65px;
-    background-color: var(--yellow);
-    border: none;
-    border-radius: 50%;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.ai-chat-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-}
-
-.ai-chat-btn img {
-    width: 60%;
-    height: auto;
-}
-
 /* ---------------------------- HERO ---------------------------- */
 .hero {
     background: var(--yellow);
